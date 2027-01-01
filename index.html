@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biancheria Casa Ad Hoc — Letto, Bagno, Pigiameria</title><meta name="description" content="Biancheria Casa Ad Hoc — biancheria per la casa, letto, bagno e pigiameria, Catania."><style>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biancheria Casa Ad Hoc — Letto, Bagno, Pigiameria</title><meta name="description" content="Biancheria Casa Ad Hoc — biancheria per la casa, letto, bagno e pigiameria."><style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#111;background:#fff}
 .bar{background:#000;color:#fff;text-align:center;padding:6px;font-size:11px;letter-spacing:2px}
 .top{position:sticky;top:0;background:#fff;z-index:20;border-bottom:1px solid #ddd;padding:8px 12px}
@@ -129,6 +129,22 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 .pay-option{display:flex;gap:10px;align-items:center;border:1px solid #ddd;padding:13px;margin:8px 0;cursor:not-allowed;color:#555}
 .checkout-btn{width:100%;padding:16px;border:0;background:#999;color:#fff;text-transform:uppercase;letter-spacing:2px;margin-top:14px;cursor:not-allowed}
 .preview-note{font-size:12px;color:#777;line-height:1.6}
+.checkout-subhead{margin-top:24px!important}
+.checkout-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.checkout-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.checkout-field.full{grid-column:1/-1}
+.checkout-field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#333}
+.checkout-field input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;background:#fff;color:#111;font-size:16px;border-radius:0}
+.checkout-field input:focus{outline:2px solid #111;outline-offset:1px}
+.checkout-field input[aria-invalid="true"]{border-color:#b3261e;outline-color:#b3261e}
+.checkout-accept{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.checkout-check{display:flex;gap:10px;align-items:flex-start;border:1px solid #ddd;padding:12px;line-height:1.5;font-size:14px;color:#333;cursor:pointer}
+.checkout-check input{width:20px;height:20px;flex:0 0 auto;margin:1px 0 0;accent-color:#111}
+.checkout-check a{color:#111;font-weight:700}
+.checkout-check.invalid{border-color:#b3261e;background:#fff5f5}
+.checkout-error{margin-top:14px;padding:12px 14px;border:1px solid #b3261e;background:#fff5f5;color:#8c1d18;line-height:1.6;font-size:14px}
+.checkout-error ul{margin:6px 0 0;padding-left:20px}
+
 @media(max-width:560px){.detail-actions{grid-template-columns:1fr}.cart-btn{padding:8px}.toprow{flex-wrap:wrap}.search{order:3;flex-basis:100%;max-width:none}}
 
 .menu-btn{flex:0 0 auto;width:44px;height:44px;border:1px solid #111;background:#fff;color:#111;font-size:24px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
@@ -160,7 +176,7 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 <form class="side-search" id="sideSearchForm"><label for="menuQ">Cerca prodotti</label><div class="side-search-row"><input id="menuQ" type="search" placeholder="Articolo o colore…" autocomplete="off"><button type="submit">Cerca</button></div></form>
 <p class="side-cats-title">Categorie</p><nav class="side-cats" id="sideCats" aria-label="Categorie prodotti"></nav>
 </aside></div>
-<section class="hero"><img class="bg" src="img/LF0725.jpg" alt="Letto elegante con biancheria chiara"><div class="hero-txt"><h1>La casa<br>che sogni</h1><p>Biancheria per la casa · Pigiameria · Catania</p><button class="cta" onclick="goCat('paint')">Scopri la collezione</button></div></section>
+<section class="hero"><img class="bg" src="img/LF0725.jpg" alt="Letto elegante con biancheria chiara"><div class="hero-txt"><h1>La casa<br>che sogni</h1><p>Biancheria per la casa · Pigiameria</p><button class="cta" onclick="goCat('paint')">Scopri la collezione</button></div></section>
 <section class="tiles" aria-label="Categorie in evidenza">
 <button class="tile" onclick="goCat('paint')"><img src="img/LE0607.jpg" alt="Completo letto" loading="lazy"><span>Letto</span><small>Scopri</small></button>
 <button class="tile" onclick="goCat('glamour')"><img src="img/bagno.jpg" alt="Accappatoio" loading="lazy"><span>Bagno</span><small>Scopri</small></button>
@@ -172,7 +188,7 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 <div class="rev"><div class="stars">★★★★★</div><p>«Assistenza gentile e consigli giusti per scegliere misure e varianti.»</p><p class="who">Cliente Biancheria Casa Ad Hoc</p><p class="ex">Recensione di esempio — anteprima</p></div>
 </div></section>
 <section class="home-sec" id="dicono"><h2>Dicono di noi</h2><p class="sub">Dal 1990 nel tessile</p><div class="values">
-<div><h3>Dal 1990</h3><p>Esperienza nel tessile e nella biancheria per la casa, da Catania.</p></div>
+<div><h3>Dal 1990</h3><p>Esperienza nel tessile e nella biancheria per la casa.</p></div>
 <div><h3>Qualità scelta</h3><p>Letto, bagno e pigiameria selezionati articolo per articolo.</p></div>
 <div><h3>Consigli veri</h3><p>Ti aiutiamo a scegliere misura, colore e variante giusta.</p></div>
 </div></section>
@@ -217,12 +233,33 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
   <div id="cartItems"></div>
   <div class="cart-summary" id="cartSummary"></div>
   <section class="checkout" id="checkout">
-   <h3>Pagamento</h3>
+   <form id="checkoutForm" novalidate>
+   <h3>Dati cliente e spedizione</h3>
+   <p class="preview-note">Cliente nuovo: inserisci i tuoi dati per la spedizione. I campi con * sono obbligatori. In modalità prova i dati restano su questa pagina e non vengono inviati.</p>
+   <div class="checkout-form">
+    <div class="checkout-field"><label for="custNome">Nome *</label><input id="custNome" name="nome" type="text" autocomplete="given-name" required></div>
+    <div class="checkout-field"><label for="custCognome">Cognome *</label><input id="custCognome" name="cognome" type="text" autocomplete="family-name" required></div>
+    <div class="checkout-field full"><label for="custEmail">Email *</label><input id="custEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" required></div>
+    <div class="checkout-field full"><label for="custTelefono">Telefono *</label><input id="custTelefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="Es. 333 1234567" required></div>
+    <div class="checkout-field full"><label for="custIndirizzo">Indirizzo di spedizione *</label><input id="custIndirizzo" name="indirizzo" type="text" autocomplete="street-address" placeholder="Via, numero civico" required></div>
+    <div class="checkout-field"><label for="custCitta">Città *</label><input id="custCitta" name="citta" type="text" autocomplete="address-level2" required></div>
+    <div class="checkout-field"><label for="custCap">CAP *</label><input id="custCap" name="cap" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="Es. 00100" required></div>
+    <div class="checkout-field"><label for="custProvincia">Provincia (sigla) *</label><input id="custProvincia" name="provincia" type="text" autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}" placeholder="Es. RM" style="text-transform:uppercase" required></div>
+   </div>
+   <h3 class="checkout-subhead">Accettazioni</h3>
+   <div class="checkout-accept">
+    <label class="checkout-check" id="acceptPrivacyWrap"><input id="acceptPrivacy" type="checkbox" required><span>Ho letto e accetto la <a href="#privacy" data-legal="privacy">Privacy Policy</a> *</span></label>
+    <label class="checkout-check" id="acceptTerminiWrap"><input id="acceptTermini" type="checkbox" required><span>Ho letto e accetto i <a href="#termini" data-legal="termini">Termini e condizioni di vendita</a> e le condizioni su <a href="#resi" data-legal="resi">resi e diritto di recesso</a> *</span></label>
+    <label class="checkout-check"><input id="acceptNewsletter" type="checkbox"><span>Desidero ricevere offerte e novità via email (facoltativo)</span></label>
+   </div>
+   <div class="checkout-error" id="checkoutError" role="alert" hidden></div>
+   <h3 class="checkout-subhead">Pagamento</h3>
    <label class="pay-option"><input type="radio" name="paymethod" value="Carta" checked> Carta di credito o debito</label>
    <label class="pay-option"><input type="radio" name="paymethod" value="PayPal"> PayPal</label>
    <label class="pay-option"><input type="radio" name="paymethod" value="Bonifico"> Bonifico bancario</label>
-   <button class="checkout-btn" id="checkoutBtn" style="background:#111;cursor:pointer">Conferma ordine di prova</button><div id="orderProof" style="margin-top:14px;line-height:1.6"></div>
+   <button class="checkout-btn" id="checkoutBtn" type="submit" style="background:#111;cursor:pointer">Conferma ordine di prova</button><div id="orderProof" aria-live="polite" style="margin-top:14px;line-height:1.6"></div>
    <p class="preview-note">Prova simulata: nessun addebito. Il pagamento vero sarà collegato prima dell’apertura del negozio.</p>
+   </form>
   </section>
  </aside>
 </div>
@@ -242,7 +279,7 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 <p>I prezzi al pubblico saranno indicati in euro, IVA inclusa ove applicabile, e le spese di spedizione saranno mostrate prima del pagamento. Le immagini sono indicative; colori e dettagli possono variare leggermente rispetto al prodotto reale.</p>
 <p>Il contratto si conclude con la conferma dell’ordine da parte del venditore. In caso di indisponibilità sopravvenuta, il cliente sarà informato e rimborsato di quanto eventualmente pagato. Pagamenti, fatturazione e documentazione fiscale saranno gestiti secondo la normativa italiana vigente.</p>
 <p>Per assistenza, reclami e informazioni il cliente potrà usare i contatti pubblicati sul sito definitivo. Per le controversie con consumatori si applica il foro del luogo di residenza o domicilio del consumatore, ove previsto dalla legge; è inoltre possibile ricorrere alla piattaforma europea di risoluzione online delle controversie (ODR).</p></div></details></div>
-<footer>Biancheria Casa Ad Hoc — Catania · Modalità prova, vendita non ancora attiva</footer>
+<footer>Biancheria Casa Ad Hoc · Modalità prova, vendita non ancora attiva</footer>
 <script>
 function goCat(id){let b=document.querySelector('.chip[data-cat="'+id+'"]');showCat(id,b);let el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);}
 function hideHome(){document.querySelectorAll('.hero,.tiles,.home-sec,.register').forEach(e=>e.style.display='none');}
@@ -456,6 +493,81 @@ document.getElementById('sideSearchForm').addEventListener('submit',e=>{
 fix(document);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){var i=m.target,s=i.getAttribute('src');if(s&&window.IMGS[s])i.src=window.IMGS[s];}m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG'){var s=n.getAttribute('src');if(s&&window.IMGS[s])n.src=window.IMGS[s];}fix(n);}});});}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});})();
 </script>
 <script>
-document.addEventListener('click',function(e){if(e.target&&e.target.id==='checkoutBtn'){var m=document.querySelector('input[name="paymethod"]:checked');var method=m?m.value:'Carta';var proof=document.getElementById('orderProof');if(typeof cart==='undefined'||!cart.length){proof.innerHTML='<strong>Carrello vuoto:</strong> aggiungi prima un articolo disponibile.';return;}var lines=cart.map(function(i){return i.qty+' × '+i.title+' ('+i.size+(i.color?', '+i.color:'')+') — '+(i.price*i.qty).toFixed(2).replace('.',',')+' €';}).join('<br>');var sub=cart.reduce(function(a,i){return a+i.price*i.qty;},0);var ship=sub>=59?0:5.90;proof.innerHTML='<strong>Ordine di prova confermato</strong><br>'+lines+'<br>Spedizione: '+ship.toFixed(2).replace('.',',')+' €<br><strong>Totale: '+(sub+ship).toFixed(2).replace('.',',')+' €</strong><br>Pagamento scelto: '+method+'<br>Nessun addebito effettuato.';}});
+(function(){
+  var form=document.getElementById('checkoutForm');
+  if(!form)return;
+  function el(id){return document.getElementById(id);}
+  function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function money(v){return v.toFixed(2).replace('.',',')+' €';}
+  var fields=[
+    {id:'custNome',label:'Nome',test:function(v){return v.length>=2;},msg:'Inserisci il nome.'},
+    {id:'custCognome',label:'Cognome',test:function(v){return v.length>=2;},msg:'Inserisci il cognome.'},
+    {id:'custEmail',label:'Email',test:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);},msg:'Inserisci un indirizzo email valido.'},
+    {id:'custTelefono',label:'Telefono',test:function(v){var d=v.replace(/[^0-9]/g,'');return /^[+0-9][0-9\s().-]*$/.test(v)&&d.length>=6&&d.length<=15;},msg:'Inserisci un numero di telefono valido.'},
+    {id:'custIndirizzo',label:'Indirizzo di spedizione',test:function(v){return v.length>=5;},msg:'Inserisci via e numero civico.'},
+    {id:'custCitta',label:'Città',test:function(v){return v.length>=2;},msg:'Inserisci la città.'},
+    {id:'custCap',label:'CAP',test:function(v){return /^\d{5}$/.test(v);},msg:'Il CAP deve avere 5 cifre.'},
+    {id:'custProvincia',label:'Provincia',test:function(v){return /^[A-Za-z]{2}$/.test(v);},msg:'Inserisci la sigla della provincia (2 lettere, es. RM).'}
+  ];
+  fields.forEach(function(f){
+    el(f.id).addEventListener('input',function(){
+      this.removeAttribute('aria-invalid');
+      if(f.id==='custProvincia')this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,2);
+      if(f.id==='custCap')this.value=this.value.replace(/[^0-9]/g,'').slice(0,5);
+    });
+  });
+  [['acceptPrivacy','acceptPrivacyWrap'],['acceptTermini','acceptTerminiWrap']].forEach(function(pair){
+    el(pair[0]).addEventListener('change',function(){el(pair[1]).classList.remove('invalid');this.removeAttribute('aria-invalid');});
+  });
+  form.querySelectorAll('[data-legal]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var target=el(a.getAttribute('data-legal'));
+      var overlay=el('cartOverlay');
+      if(overlay)overlay.classList.remove('open');
+      var detail=el('detail');
+      if(!detail||!detail.classList.contains('open'))document.body.style.overflow='';
+      if(target){target.open=true;target.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var proof=el('orderProof'),errorBox=el('checkoutError'),errors=[],values={};
+    proof.innerHTML='';
+    fields.forEach(function(f){
+      var input=el(f.id),value=input.value.trim();
+      values[f.id]=value;
+      if(!f.test(value)){errors.push({input:input,msg:f.msg});input.setAttribute('aria-invalid','true');}
+      else input.removeAttribute('aria-invalid');
+    });
+    if(!el('acceptPrivacy').checked){errors.push({input:el('acceptPrivacy'),msg:'Devi accettare la Privacy Policy.'});el('acceptPrivacy').setAttribute('aria-invalid','true');el('acceptPrivacyWrap').classList.add('invalid');}
+    if(!el('acceptTermini').checked){errors.push({input:el('acceptTermini'),msg:'Devi accettare termini, resi e diritto di recesso.'});el('acceptTermini').setAttribute('aria-invalid','true');el('acceptTerminiWrap').classList.add('invalid');}
+    if(errors.length){
+      errorBox.innerHTML='<strong>Controlla i dati inseriti:</strong><ul>'+errors.map(function(x){return '<li>'+esc(x.msg)+'</li>';}).join('')+'</ul>';
+      errorBox.hidden=false;
+      errors[0].input.focus({preventScroll:false});
+      errors[0].input.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    errorBox.hidden=true;errorBox.innerHTML='';
+    if(typeof cart==='undefined'||!cart.length){
+      proof.innerHTML='<strong>Carrello vuoto:</strong> aggiungi prima un articolo disponibile.';
+      return;
+    }
+    var m=document.querySelector('input[name="paymethod"]:checked');
+    var method=m?m.value:'Carta';
+    var lines=cart.map(function(i){return i.qty+' × '+esc(i.title)+' ('+esc(i.size)+(i.color?', '+esc(i.color):'')+') — '+money(i.price*i.qty);}).join('<br>');
+    var sub=cart.reduce(function(a,i){return a+i.price*i.qty;},0);
+    var ship=sub>=59?0:5.90;
+    proof.innerHTML='<strong>Ordine di prova confermato</strong><br>'+lines+
+      '<br>Spedizione: '+money(ship)+'<br><strong>Totale: '+money(sub+ship)+'</strong>'+
+      '<br>Pagamento scelto: '+esc(method)+
+      '<br><br><strong>Cliente:</strong> '+esc(values.custNome)+' '+esc(values.custCognome)+
+      '<br><strong>Spedizione a:</strong> '+esc(values.custIndirizzo)+', '+esc(values.custCap)+' '+esc(values.custCitta)+' ('+esc(values.custProvincia.toUpperCase())+')'+
+      '<br><strong>Email:</strong> '+esc(values.custEmail)+'<br><strong>Telefono:</strong> '+esc(values.custTelefono)+
+      '<br><strong>Newsletter:</strong> '+(el('acceptNewsletter').checked?'Sì':'No')+
+      '<br><br>Nessun addebito effettuato. Modalità prova: dati non inviati né salvati.';
+  });
+})();
 </script>
 </body></html>
