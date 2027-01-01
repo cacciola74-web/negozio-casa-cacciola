@@ -161,7 +161,7 @@ function renderDetail(){
   let wrap=document.getElementById('detailPhotoWrap');
   let col=o.vars[detailState.color];
   let src=(detailState.colorPicked&&col&&col.src)?col.src:o.img;
-  wrap.innerHTML=src?'<img class="detail-photo" src="'+src+'" alt="">':'<div class="detail-ph">'+o.code+'<span>Foto in arrivo</span></div>';
+  wrap.innerHTML=src?'<img class="detail-photo" src="'+src+'" alt="">':'<div class="detail-ph"><span>Foto in arrivo</span></div>';
   // sizes
   let sr=document.getElementById('detailSizes'); sr.innerHTML='';
   detailState.options.forEach((opt,i)=>{
