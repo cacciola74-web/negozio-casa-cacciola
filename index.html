@@ -96,9 +96,42 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 .detail-avail{display:inline-block;background:#eee;padding:5px 10px;text-transform:uppercase;font-size:11px;letter-spacing:1px}
 .detail-total{color:#555;font-size:14px;margin-top:8px}
 @media(max-width:700px){.detail-box{margin:0;min-height:100%}.detail-grid{grid-template-columns:1fr}.detail-photo{max-height:52vh}.detail-ph{min-height:300px}}
-.code,.codice,[class*=code]{display:none!important}</style></head><body>
+.code,.codice,[class*=code]{display:none!important}
+.cart-btn{position:relative;border:1px solid #111;background:#fff;padding:9px 14px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-size:12px;white-space:nowrap}
+.cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:#111;color:#fff;margin-left:6px;padding:0 5px;font-weight:700}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.detail-actions .detail-buy{margin-top:0}
+.detail-buy.secondary{background:#fff;color:#111;border:1px solid #111}
+.detail-buy.secondary:disabled{background:#eee;color:#888;border-color:#ccc}
+.pay-preview{margin-top:16px;border-top:1px solid #eee;padding-top:12px;color:#555;font-size:13px;line-height:1.6}
+.pay-preview strong{color:#111;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.pay-methods{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pay-methods span{border:1px solid #ccc;padding:5px 9px;background:#fff;color:#111}
+#cartOverlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:none}
+#cartOverlay.open{display:block}
+.cart-drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;overflow-y:auto;padding:22px;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:14px}
+.cart-head h2{font-family:Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:2px;margin:0}
+.cart-close{background:#111;color:#fff;border:0;width:40px;height:40px;font-size:22px;cursor:pointer}
+.cart-empty{text-align:center;color:#777;padding:48px 10px;line-height:1.7}
+.cart-item{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #eee}
+.cart-item img,.cart-ph{width:72px;height:88px;object-fit:cover;background:#f3efe8}
+.cart-ph{display:flex;align-items:center;justify-content:center;color:#7a6a58;font-size:10px;text-transform:uppercase;text-align:center;padding:4px}
+.cart-item h3{font-size:13px;text-transform:uppercase;margin:0 0 5px;line-height:1.4}
+.cart-meta{color:#777;font-size:12px;line-height:1.6}
+.cart-line{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.cart-qty{display:flex;align-items:center;gap:6px}.cart-qty button{width:30px;height:30px;border:1px solid #111;background:#fff;cursor:pointer}
+.cart-remove{border:0;background:none;color:#777;text-decoration:underline;cursor:pointer;padding:4px}
+.cart-summary{border-top:1px solid #111;margin-top:18px;padding-top:16px;line-height:2}
+.cart-summary div{display:flex;justify-content:space-between}.cart-summary .grand{font-size:19px;font-weight:700}
+.checkout{margin-top:22px;border-top:1px solid #eee;padding-top:18px}
+.checkout h3{font-family:Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:2px;margin:0 0 12px}
+.pay-option{display:flex;gap:10px;align-items:center;border:1px solid #ddd;padding:13px;margin:8px 0;cursor:not-allowed;color:#555}
+.checkout-btn{width:100%;padding:16px;border:0;background:#999;color:#fff;text-transform:uppercase;letter-spacing:2px;margin-top:14px;cursor:not-allowed}
+.preview-note{font-size:12px;color:#777;line-height:1.6}
+@media(max-width:560px){.detail-actions{grid-template-columns:1fr}.cart-btn{padding:8px}.toprow{flex-wrap:wrap}.search{order:3;flex-basis:100%;max-width:none}}
+</style></head><body>
 <div class="bar">ANTEPRIMA — VENDITA NON ANCORA ATTIVA</div>
-<div class="top"><div class="toprow"><div class="logo" onclick="showHome()" style="cursor:pointer" title="Home">casa cacciola</div><div class="search"><input id="q" type="search" placeholder="Cerca articolo o colore…" oninput="filterCards(this.value)"></div><div>CARRELLO (0)</div></div>
+<div class="top"><div class="toprow"><div class="logo" onclick="showHome()" style="cursor:pointer" title="Home">casa cacciola</div><div class="search"><input id="q" type="search" placeholder="Cerca articolo o colore…" oninput="filterCards(this.value)"></div><button class="cart-btn" id="cartOpen" aria-label="Apri carrello">Carrello <span class="cart-count" id="cartCount">0</span></button></div>
 <nav class="chips"><button class="chip on" data-cat="home" onclick="showHome()">Home</button><button class="chip" data-cat="paint" onclick="showCat('paint',this)">Paint</button><button class="chip" data-cat="liberty" onclick="showCat('liberty',this)">Liberty</button><button class="chip" data-cat="incanto" onclick="showCat('incanto',this)">Incanto</button><button class="chip" data-cat="sofia" onclick="showCat('sofia',this)">Sofia</button><button class="chip" data-cat="clarissa" onclick="showCat('clarissa',this)">Clarissa</button><button class="chip" data-cat="glenda" onclick="showCat('glenda',this)">Glenda</button><button class="chip" data-cat="eloise" onclick="showCat('eloise',this)">Eloise</button><button class="chip" data-cat="claire" onclick="showCat('claire',this)">Claire</button><button class="chip" data-cat="becool" onclick="showCat('becool',this)">BeCool</button><button class="chip" data-cat="aura" onclick="showCat('aura',this)">Aura</button><button class="chip" data-cat="warmely" onclick="showCat('warmely',this)">Warmely</button><button class="chip" data-cat="pepe" onclick="showCat('pepe',this)">Pepe</button><button class="chip" data-cat="glamour" onclick="showCat('glamour',this)">Glamour</button><button class="chip" data-cat="wimbledon" onclick="showCat('wimbledon',this)">Wimbledon</button><button class="chip" data-cat="groovy" onclick="showCat('groovy',this)">Groovy</button><button class="chip" data-cat="baby-animals" onclick="showCat('baby-animals',this)">Baby Animals</button><button class="chip" data-cat="topper" onclick="showCat('topper',this)">Topper</button><button class="chip" data-cat="interno-piumino" onclick="showCat('interno-piumino',this)">Interno piumino</button><button class="chip" data-cat="guanciali" onclick="showCat('guanciali',this)">Guanciali</button><button class="chip" data-cat="copriguanciali" onclick="showCat('copriguanciali',this)">Copriguanciali</button><button class="chip" data-cat="coprimaterasso" onclick="showCat('coprimaterasso',this)">Coprimaterasso</button><button class="chip" data-cat="salvamaterasso" onclick="showCat('salvamaterasso',this)">Salvamaterasso</button></nav></div>
 <section class="hero"><img class="bg" src="img/LF0725.jpg" alt="Letto elegante con biancheria chiara"><div class="hero-txt"><h1>La casa<br>che sogni</h1><p>Biancheria per la casa · Pigiameria · Catania</p><button class="cta" onclick="goCat('paint')">Scopri la collezione</button></div></section>
 <section class="tiles" aria-label="Categorie in evidenza">
@@ -142,10 +175,29 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
       <button class="qty-btn" id="qtyPlus" aria-label="Aumenta quantità">+</button>
     </div>
     <p class="detail-total" id="detailTotal"></p>
-    <button class="detail-buy" id="detailBuy" disabled>Non disponibile</button>
+    <div class="detail-actions">
+      <button class="detail-buy" id="detailBuy" disabled>Aggiungi al carrello</button>
+      <button class="detail-buy secondary" id="detailBuyNow" disabled>Compra subito</button>
+    </div>
+    <div class="pay-preview"><strong>Metodi di pagamento</strong><div class="pay-methods"><span>Carta</span><span>PayPal</span><span>Bonifico</span></div><div>Anteprima: pagamenti non ancora attivi.</div></div>
    </div>
   </div>
  </div>
+</div>
+<div id="cartOverlay" role="dialog" aria-modal="true" aria-label="Carrello">
+ <aside class="cart-drawer">
+  <div class="cart-head"><h2>Carrello</h2><button class="cart-close" id="cartClose" aria-label="Chiudi carrello">&times;</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-summary" id="cartSummary"></div>
+  <section class="checkout" id="checkout">
+   <h3>Pagamento</h3>
+   <label class="pay-option"><input type="radio" name="paymethod" disabled> Carta di credito o debito</label>
+   <label class="pay-option"><input type="radio" name="paymethod" disabled> PayPal</label>
+   <label class="pay-option"><input type="radio" name="paymethod" disabled> Bonifico bancario</label>
+   <button class="checkout-btn" disabled>Vai alla cassa</button>
+   <p class="preview-note">Anteprima non attiva: il pagamento sarà collegato con Stripe prima dell’apertura del negozio. Nessun addebito è possibile ora.</p>
+  </section>
+ </aside>
 </div>
 <div class="legalwrap"><details class="legal" id="privacy"><summary>Privacy Policy</summary><div>
 <p><strong>Anteprima:</strong> questo sito è in fase di preparazione e non è ancora aperto alla vendita. Prima della pubblicazione definitiva saranno inseriti i dati completi del titolare (ragione sociale, sede, P.IVA, email e PEC).</p>
@@ -186,7 +238,7 @@ function groupOptions(data){
   });
   // disambiguate duplicate size labels
   let counts={}; opts.forEach(o=>counts[o.size]=(counts[o.size]||0)+1);
-  opts.forEach(o=>o.sizeDisplay=counts[o.size]>1?o.size+' · '+o.code:o.size);
+  opts.forEach(o=>o.sizeDisplay=o.size);
   return opts;
 }
 function openDetail(card){
@@ -206,13 +258,17 @@ function renderDetail(){
   let o=detailState.options[detailState.sel]; if(!o)return;
   document.getElementById('detailCat').textContent=o.catTitle;
   document.getElementById('detailTitle').textContent=o.title;
-  document.getElementById('detailCode').textContent='Cod. '+o.code+' · Misura '+o.size;
+  document.getElementById('detailCode').textContent='';
   document.getElementById('detailPrice').textContent=o.price;
-  let avail=o.stock>0;
+  let priceNum=parsePrice(o.price);
+  let avail=o.stock>0&&!isNaN(priceNum);
   document.getElementById('detailAvail').textContent=avail?('Disponibile · '+o.stock+' pz'):'Non disponibile';
   let buy=document.getElementById('detailBuy');
-  buy.textContent=avail?'Disponibile — Aggiungi al carrello':'Non disponibile';
+  let buyNow=document.getElementById('detailBuyNow');
+  buy.textContent='Aggiungi al carrello';
+  buyNow.textContent='Compra subito';
   buy.disabled=!avail; buy.classList.toggle('avail',avail);
+  buyNow.disabled=!avail; buyNow.classList.toggle('avail',avail);
   // photo: selected color thumb if chosen after first? keep main photo unless color picked explicitly via flag
   let wrap=document.getElementById('detailPhotoWrap');
   let col=o.vars[detailState.color];
@@ -222,7 +278,7 @@ function renderDetail(){
   let sr=document.getElementById('detailSizes'); sr.innerHTML='';
   detailState.options.forEach((opt,i)=>{
     let b=document.createElement('button'); b.className='size-btn'+(i===detailState.sel?' on':'');
-    b.textContent=opt.sizeDisplay; b.title=opt.code+' · '+opt.price;
+    b.textContent=opt.sizeDisplay; b.title=opt.price;
     b.onclick=()=>{detailState.sel=i;detailState.color=0;detailState.colorPicked=false;renderDetail();};
     sr.appendChild(b);
   });
@@ -252,4 +308,77 @@ function setQty(q){detailState.qty=Math.max(1,Math.min(99,q||1));document.getEle
 document.getElementById('qtyMinus').onclick=()=>setQty(detailState.qty-1);
 document.getElementById('qtyPlus').onclick=()=>setQty(detailState.qty+1);
 document.getElementById('detailQty').onchange=e=>setQty(parseInt(e.target.value,10));
+
+function parsePrice(v){let n=parseFloat(String(v||'').replace('€','').replace(/\./g,'').replace(',','.'));return isNaN(n)?NaN:n;}
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('casaCacciolaCart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+function saveCart(){try{localStorage.setItem('casaCacciolaCart',JSON.stringify(cart));}catch(e){}}
+function cartQty(){return cart.reduce((a,i)=>a+i.qty,0);}
+function openCart(){renderCart();document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden';document.getElementById('cartClose').focus();}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');if(!document.getElementById('detail').classList.contains('open'))document.body.style.overflow='';}
+function addCurrentToCart(buyNow){
+  let o=detailState.options[detailState.sel]; if(!o||!(o.stock>0))return;
+  let price=parsePrice(o.price); if(isNaN(price))return;
+  let col=o.vars[detailState.color];
+  let key=[o.cat,o.title,o.size,col?col.name:''].join('|');
+  let existing=cart.find(i=>i.key===key);
+  let already=existing?existing.qty:0;
+  let add=Math.min(detailState.qty,Math.max(0,o.stock-already));
+  if(add<1){openCart();return;}
+  if(existing)existing.qty+=add;
+  else cart.push({key:key,title:o.title,catTitle:o.catTitle,size:o.size,color:col?col.name:'',price:price,qty:add,stock:o.stock,img:(detailState.colorPicked&&col&&col.src)?col.src:o.img});
+  saveCart();renderCart();openCart();
+  if(buyNow)setTimeout(()=>document.getElementById('checkout').scrollIntoView({behavior:'smooth'}),80);
+}
+function changeCartQty(key,delta){
+  let item=cart.find(i=>i.key===key); if(!item)return;
+  item.qty=Math.max(1,Math.min(item.stock||99,item.qty+delta));saveCart();renderCart();
+}
+function removeCartItem(key){cart=cart.filter(i=>i.key!==key);saveCart();renderCart();}
+function renderCart(){
+  document.getElementById('cartCount').textContent=cartQty();
+  let wrap=document.getElementById('cartItems');wrap.innerHTML='';
+  let summary=document.getElementById('cartSummary');summary.innerHTML='';
+  if(!cart.length){
+    let empty=document.createElement('div');empty.className='cart-empty';
+    empty.innerHTML='Il carrello è vuoto.<br>Gli articoli non ancora disponibili non possono essere aggiunti.';
+    wrap.appendChild(empty);
+    summary.innerHTML='<div><span>Subtotale</span><strong>0,00 €</strong></div><div><span>Spedizione</span><span>—</span></div><div class="grand"><span>Totale</span><span>0,00 €</span></div>';
+    return;
+  }
+  let subtotal=0;
+  cart.forEach(item=>{
+    subtotal+=item.price*item.qty;
+    let row=document.createElement('div');row.className='cart-item';
+    if(item.img){let img=document.createElement('img');img.src=item.img;img.alt='';row.appendChild(img);}
+    else{let ph=document.createElement('div');ph.className='cart-ph';ph.textContent='Foto in arrivo';row.appendChild(ph);}
+    let info=document.createElement('div');
+    let h=document.createElement('h3');h.textContent=item.title;info.appendChild(h);
+    let meta=document.createElement('div');meta.className='cart-meta';
+    meta.textContent=[item.catTitle,'Misura '+item.size,item.color].filter(Boolean).join(' · ');
+    info.appendChild(meta);
+    let line=document.createElement('div');line.className='cart-line';
+    let qty=document.createElement('div');qty.className='cart-qty';
+    let minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','Diminuisci quantità');minus.onclick=()=>changeCartQty(item.key,-1);
+    let qv=document.createElement('strong');qv.textContent=item.qty;
+    let plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','Aumenta quantità');plus.onclick=()=>changeCartQty(item.key,1);
+    qty.append(minus,qv,plus);line.appendChild(qty);
+    let amount=document.createElement('strong');amount.textContent=fmtPrice(item.price*item.qty);line.appendChild(amount);
+    info.appendChild(line);
+    let remove=document.createElement('button');remove.className='cart-remove';remove.textContent='Rimuovi';remove.onclick=()=>removeCartItem(item.key);info.appendChild(remove);
+    row.appendChild(info);wrap.appendChild(row);
+  });
+  let shipping=subtotal>=59?0:5.90;
+  summary.innerHTML='<div><span>Subtotale</span><strong>'+fmtPrice(subtotal)+'</strong></div>'+
+    '<div><span>Spedizione indicativa</span><span>'+(shipping===0?'Gratis':fmtPrice(shipping))+'</span></div>'+
+    '<div class="grand"><span>Totale</span><span>'+fmtPrice(subtotal+shipping)+'</span></div>'+
+    '<p class="preview-note">Spedizione gratuita sopra 59 €; costo e tempi definitivi saranno confermati prima dell’apertura.</p>';
+}
+document.getElementById('cartOpen').onclick=openCart;
+document.getElementById('cartClose').onclick=closeCart;
+document.getElementById('cartOverlay').addEventListener('click',e=>{if(e.target.id==='cartOverlay')closeCart();});
+document.getElementById('detailBuy').onclick=()=>addCurrentToCart(false);
+document.getElementById('detailBuyNow').onclick=()=>addCurrentToCart(true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
+renderCart();
 </script></body></html>
