@@ -211,8 +211,8 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 .line-chip:hover,.line-chip:focus-visible{background:#f7f2ea;outline:none}.line-chip.on{background:#111;color:#fff}
 .macro-empty{border:1px solid #eee;background:#fbf8f2;padding:28px 20px;text-align:center;color:#555;line-height:1.6;margin:10px 0 30px}
 .macro-empty strong{display:block;font-family:Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:2px;font-size:22px;color:#111;margin-bottom:8px}
-.side-macro{width:100%;text-align:left;background:#111;color:#fff;border:0;padding:12px 10px;margin-top:14px;font-size:14px;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
-.side-macro.on{background:#444}.side-line{padding-left:22px!important;font-size:14px}.side-line.on{font-weight:700;background:#f7f2ea}
+.side-macro{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#111;color:#fff;border:0;padding:12px 10px;margin-top:14px;font-size:14px;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+.side-macro.on{background:#444}.side-macro:focus-visible{outline:2px solid #111;outline-offset:2px}.side-arrow{font-size:22px;line-height:1;transition:transform .25s ease}.side-macro[aria-expanded="true"] .side-arrow{transform:rotate(90deg)}.side-lines{display:none}.side-lines.open{display:block;animation:sideLinesIn .25s ease}@keyframes sideLinesIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}.side-line{padding-left:22px!important;font-size:14px}.side-line.on{font-weight:700;background:#f7f2ea}
 </style></head><body>
 <div class="bar">MODALITÀ PROVA — VENDITA NON ANCORA ATTIVA</div>
 <!-- MAGAZZINO: unico articolo disponibile LH0008 (coprimaterasso spugna Jersey matrimoniale 175x200+27) con stock interno 2; tutti gli altri stock 0. Il numero di pezzi non va mostrato al cliente: solo "Disponibile" / "Non disponibile". -->
@@ -719,6 +719,7 @@ function syncSideCats(){
 }
 function openMenu(){
   menuSearch.value=topSearch.value;
+  document.querySelectorAll('.side-macro[aria-expanded="true"]').forEach(b=>setSideAccordion(b,false));
   syncSideCats();
   menuOverlay.classList.add('open');
   menuOverlay.setAttribute('aria-hidden','false');
@@ -734,16 +735,38 @@ function closeMenu(returnFocus=true){
   if(!document.getElementById('detail').classList.contains('open')&&!document.getElementById('cartOverlay').classList.contains('open'))document.body.style.overflow='';
   if(returnFocus)menuOpenBtn.focus();
 }
+function setSideAccordion(btn,open){
+  const panel=document.getElementById(btn.getAttribute('aria-controls'));
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  if(panel){panel.classList.toggle('open',open);panel.hidden=!open;}
+}
 (function buildSideMenu(){
   const wrap=document.getElementById('sideCats');wrap.innerHTML='';
-  function addBtn(cls,nav,cat,label,fn){
+  function addBtn(cls,nav,cat,label,fn,parent){
     const b=document.createElement('button');b.type='button';b.className=cls;b.dataset.nav=nav;b.dataset.cat=cat;b.textContent=label;
-    b.onclick=()=>{closeMenu(false);fn();syncSideCats();menuOpenBtn.focus();};wrap.appendChild(b);return b;
+    b.onclick=()=>{closeMenu(false);fn();syncSideCats();menuOpenBtn.focus();};(parent||wrap).appendChild(b);return b;
   }
   addBtn('side-cat','home','home','Home',()=>showHome());
   Object.keys(MACROS).forEach(macroId=>{
-    addBtn('side-macro','macro',macroId,MACROS[macroId].title,()=>showMacro(macroId));
-    MACROS[macroId].lines.forEach(id=>addBtn('side-cat side-line','line',id,lineTitle(id),()=>showCat(id)));
+    const macroBtn=document.createElement('button');
+    macroBtn.type='button';macroBtn.className='side-macro';macroBtn.dataset.nav='macro';macroBtn.dataset.cat=macroId;
+    macroBtn.id='sideMacro-'+macroId;
+    macroBtn.setAttribute('aria-expanded','false');
+    macroBtn.setAttribute('aria-controls','sideLines-'+macroId);
+    const macroLabel=document.createElement('span');macroLabel.textContent=MACROS[macroId].title;
+    const arrow=document.createElement('span');arrow.className='side-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
+    macroBtn.append(macroLabel,arrow);
+    macroBtn.onclick=()=>setSideAccordion(macroBtn,macroBtn.getAttribute('aria-expanded')!=='true');
+    wrap.appendChild(macroBtn);
+    const panel=document.createElement('div');
+    panel.className='side-lines';panel.id='sideLines-'+macroId;panel.hidden=true;
+    panel.setAttribute('role','region');panel.setAttribute('aria-labelledby',macroBtn.id);
+    wrap.appendChild(panel);
+    if(MACROS[macroId].lines.length){
+      MACROS[macroId].lines.forEach(id=>addBtn('side-cat side-line','line',id,lineTitle(id),()=>showCat(id),panel));
+    }else{
+      addBtn('side-cat side-line','macro',macroId,'Pigiameria in arrivo',()=>showMacro(macroId),panel);
+    }
   });
 })();
 menuOpenBtn.onclick=openMenu;
