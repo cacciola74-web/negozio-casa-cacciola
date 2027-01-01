@@ -167,6 +167,30 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 .side-cat:hover,.side-cat:focus-visible{background:#f7f2ea;outline:none;padding-left:10px}
 .side-cat.on{font-weight:700}
 @media(max-width:560px){.menu-btn{width:42px;height:42px}.logo{flex:1}}
+
+/* Recensioni clienti */
+.rev.customer{border-color:#e5dccb;background:#fffdf8}
+.rev .date{font-size:11px;color:#999;margin:0}
+.rev .del{border:0;background:none;color:#888;text-decoration:underline;cursor:pointer;padding:4px 0;font-size:12px}
+.rev-empty{color:#888;line-height:1.6;margin:0}
+.review-box{max-width:640px;margin:36px auto 0;text-align:left;border:1px solid #eee;background:#fbf8f2;padding:26px}
+.review-box h3{font-family:Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:2px;font-size:22px;margin:0 0 6px;text-align:center}
+.review-box .hint{color:#777;font-size:13px;line-height:1.6;text-align:center;margin:0 0 18px}
+.review-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.review-field label,.review-field .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#333}
+.review-field input,.review-field textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;background:#fff;color:#111;font-size:16px;font-family:inherit;border-radius:0}
+.review-field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.review-field input:focus,.review-field textarea:focus{outline:2px solid #111;outline-offset:1px}
+.review-field [aria-invalid="true"]{border-color:#b3261e;outline-color:#b3261e}
+.star-picker{display:flex;gap:4px}
+.star-picker button{background:none;border:0;font-size:34px;line-height:1;padding:2px;cursor:pointer;color:#ccc}
+.star-picker button.on{color:#c9a227}
+.star-picker button:focus-visible{outline:2px solid #111;outline-offset:2px}
+.review-submit{width:100%;padding:15px;border:0;background:#111;color:#fff;text-transform:uppercase;letter-spacing:2px;font-size:13px;cursor:pointer}
+.review-msg{margin-top:14px;padding:12px 14px;line-height:1.6;font-size:14px}
+.review-msg.ok{background:#e8f5e9;border:1px solid #2e7d32;color:#1b5e20}
+.review-msg.err{background:#fff5f5;border:1px solid #b3261e;color:#8c1d18}
+.customer-rev-title{font-family:Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:2px;font-size:22px;margin:40px 0 18px}
 </style></head><body>
 <div class="bar">MODALITÀ PROVA — VENDITA NON ANCORA ATTIVA · Alcune disponibilità sono di prova e saranno azzerate</div>
 <!-- MODALITA PROVA: stock di prova LN0506=5, BA0041=4, BA0010=4, LN1544=3 (con prezzo di prova 99,90 da ripristinare a "Prezzo da definire"), CM5654=5. Coprimaterasso LH0008=2 vero. Azzerare gli stock di prova prima dell apertura. -->
@@ -187,7 +211,25 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 <div class="rev"><div class="stars">★★★★★</div><p>«Biancheria di qualità, morbida e curata nei dettagli. La casa sembra un’altra.»</p><p class="who">Cliente Biancheria Casa Ad Hoc</p><p class="ex">Recensione di esempio — anteprima</p></div>
 <div class="rev"><div class="stars">★★★★★</div><p>«Colori bellissimi e tessuti che restano belli anche dopo tanti lavaggi.»</p><p class="who">Cliente Biancheria Casa Ad Hoc</p><p class="ex">Recensione di esempio — anteprima</p></div>
 <div class="rev"><div class="stars">★★★★★</div><p>«Assistenza gentile e consigli giusti per scegliere misure e varianti.»</p><p class="who">Cliente Biancheria Casa Ad Hoc</p><p class="ex">Recensione di esempio — anteprima</p></div>
-</div></section>
+</div>
+<div class="review-box">
+<h3>Scrivi una recensione</h3>
+<p class="hint">Hai acquistato da noi? Racconta la tua esperienza: aiuterai altre clienti a scegliere.</p>
+<form id="reviewForm" novalidate>
+<div class="review-field"><label for="revNome">Il tuo nome *</label><input id="revNome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Es. Maria" required></div>
+<div class="review-field"><span class="lab" id="revStelleLabel">Valutazione *</span>
+<div class="star-picker" id="revStelle" role="radiogroup" aria-labelledby="revStelleLabel">
+<button type="button" data-stars="1" role="radio" aria-checked="false" aria-label="1 stella">★</button><button type="button" data-stars="2" role="radio" aria-checked="false" aria-label="2 stelle">★</button><button type="button" data-stars="3" role="radio" aria-checked="false" aria-label="3 stelle">★</button><button type="button" data-stars="4" role="radio" aria-checked="false" aria-label="4 stelle">★</button><button type="button" data-stars="5" role="radio" aria-checked="false" aria-label="5 stelle">★</button>
+</div></div>
+<div class="review-field"><label for="revTesto">La tua recensione *</label><textarea id="revTesto" name="testo" maxlength="1000" placeholder="Cosa ti è piaciuto? Qualità, misure, colori…" required></textarea></div>
+<button class="review-submit" type="submit">Invia recensione</button>
+<div class="review-msg" id="revMsg" role="status" aria-live="polite" hidden></div>
+<p class="hint" style="margin:14px 0 0">Anteprima: la recensione viene salvata su questo dispositivo e mostrata qui sotto. All’apertura del negozio sarà pubblicata per tutte le clienti.</p>
+</form>
+</div>
+<h3 class="customer-rev-title">Recensioni dei clienti</h3>
+<div class="rev-grid" id="customerReviews"><p class="rev-empty" id="customerRevEmpty">Nessuna recensione ancora: scrivi tu la prima.</p></div>
+</section>
 <section class="home-sec" id="dicono"><h2>Dicono di noi</h2><p class="sub">Dal 1990 nel tessile</p><div class="values">
 <div><h3>Dal 1990</h3><p>Esperienza nel tessile e nella biancheria per la casa.</p></div>
 <div><h3>Qualità scelta</h3><p>Letto, bagno e pigiameria selezionati articolo per articolo.</p></div>
@@ -211,7 +253,7 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
     <section class="detail-desc" aria-label="Descrizione prodotto"><h3>Descrizione</h3><p id="detailDesc"></p><ul class="detail-specs" id="detailSpecs"></ul></section>
     <p class="detail-label">Misura</p>
     <div class="size-row" id="detailSizes"></div>
-    <p class="detail-label">Colore: <span id="detailColorName"></span></p>
+    <p class="detail-label">Colore <span id="detailColorCount"></span>: <span id="detailColorName"></span></p>
     <div class="color-grid" id="detailColors"></div>
     <p class="detail-label">Quantità</p>
     <div class="qty-row">
@@ -484,6 +526,7 @@ function renderDetail(){
   });
   // colors
   document.getElementById('detailColorName').textContent=col?col.name:'—';
+  document.getElementById('detailColorCount').textContent=o.vars.length?('('+o.vars.length+(o.vars.length===1?' variante':' varianti')+')'):'';
   let cg=document.getElementById('detailColors'); cg.innerHTML='';
   o.vars.forEach((v,i)=>{
     let b=document.createElement('button'); b.className='color-btn'+(i===detailState.color?' on':'');
@@ -704,6 +747,91 @@ fix(document);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type
       '<br><strong>Newsletter:</strong> '+(el('acceptNewsletter').checked?'Sì':'No')+
       '<br><br>Nessun addebito effettuato. Modalità prova: dati non inviati né salvati.';
   });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='biancheriaCasaAdHocReviews';
+  var form=document.getElementById('reviewForm');
+  if(!form)return;
+  var nome=document.getElementById('revNome'),testo=document.getElementById('revTesto'),msg=document.getElementById('revMsg');
+  var starBtns=Array.prototype.slice.call(document.querySelectorAll('#revStelle button'));
+  var stars=0;
+  function setStars(n){
+    stars=n;
+    starBtns.forEach(function(b){
+      var v=parseInt(b.getAttribute('data-stars'),10);
+      b.classList.toggle('on',v<=n);
+      b.setAttribute('aria-checked',v===n?'true':'false');
+    });
+  }
+  starBtns.forEach(function(b){
+    b.addEventListener('click',function(){setStars(parseInt(b.getAttribute('data-stars'),10));});
+  });
+  function load(){
+    try{var r=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(r)?r:[];}catch(e){return[];}
+  }
+  function save(list){
+    try{localStorage.setItem(KEY,JSON.stringify(list));return true;}catch(e){return false;}
+  }
+  function render(){
+    var wrap=document.getElementById('customerReviews');
+    var list=load().filter(function(r){return r&&r.nome&&r.testo&&r.stelle>=1&&r.stelle<=5;});
+    wrap.innerHTML='';
+    if(!list.length){
+      var empty=document.createElement('p');empty.className='rev-empty';
+      empty.textContent='Nessuna recensione ancora: scrivi tu la prima.';
+      wrap.appendChild(empty);return;
+    }
+    list.forEach(function(r,idx){
+      var card=document.createElement('div');card.className='rev customer';
+      var st=document.createElement('div');st.className='stars';
+      st.textContent='★★★★★'.slice(0,r.stelle)+'☆☆☆☆☆'.slice(0,5-r.stelle);
+      st.setAttribute('aria-label',r.stelle+' su 5 stelle');
+      var p=document.createElement('p');p.textContent='«'+r.testo+'»';
+      var who=document.createElement('p');who.className='who';who.textContent=r.nome;
+      card.appendChild(st);card.appendChild(p);card.appendChild(who);
+      if(r.data){
+        var d=new Date(r.data);
+        if(!isNaN(d)){
+          var dt=document.createElement('p');dt.className='date';
+          dt.textContent=d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+          card.appendChild(dt);
+        }
+      }
+      var del=document.createElement('button');del.type='button';del.className='del';del.textContent='Elimina questa recensione';
+      del.addEventListener('click',function(){
+        var cur=load();cur.splice(idx,1);save(cur);render();
+        msg.className='review-msg ok';msg.textContent='Recensione eliminata.';msg.hidden=false;
+      });
+      card.appendChild(del);
+      wrap.appendChild(card);
+    });
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=nome.value.trim(),t=testo.value.trim(),errors=[];
+    nome.removeAttribute('aria-invalid');testo.removeAttribute('aria-invalid');
+    if(n.length<2){errors.push('Inserisci il tuo nome.');nome.setAttribute('aria-invalid','true');}
+    if(!stars)errors.push('Scegli una valutazione da 1 a 5 stelle.');
+    if(t.length<5){errors.push('Scrivi la recensione (almeno qualche parola).');testo.setAttribute('aria-invalid','true');}
+    if(errors.length){
+      msg.className='review-msg err';msg.textContent=errors.join(' ');msg.hidden=false;
+      (n.length<2?nome:(!stars?starBtns[0]:testo)).focus();
+      return;
+    }
+    var list=load();
+    list.unshift({nome:n.slice(0,60),stelle:stars,testo:t.slice(0,1000),data:new Date().toISOString()});
+    if(!save(list)){
+      msg.className='review-msg err';msg.textContent='Non è stato possibile salvare la recensione su questo dispositivo.';msg.hidden=false;return;
+    }
+    render();
+    form.reset();setStars(0);
+    msg.className='review-msg ok';msg.textContent='Grazie, '+n+'! La tua recensione è stata salvata e la trovi qui sotto in «Recensioni dei clienti».';msg.hidden=false;
+    document.getElementById('customerReviews').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  render();
 })();
 </script>
 </body></html>
