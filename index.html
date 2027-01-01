@@ -287,9 +287,9 @@ function goCat(id){let b=document.querySelector('.chip[data-cat="'+id+'"]');show
 function hideHome(){document.querySelectorAll('.hero,.tiles,.home-sec,.register').forEach(e=>e.style.display='none');}
 function showHome(){document.getElementById('q').value='';let mq=document.getElementById('menuQ');if(mq)mq.value='';document.querySelectorAll('.hero,.tiles,.home-sec').forEach(e=>e.style.display='');document.querySelector('.register').style.display='';document.querySelectorAll('.catsec').forEach(s=>s.classList.remove('show'));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat==='home'));document.getElementById('nores').style.display='none';window.scrollTo({top:0});}
 function registerEmail(ev){ev.preventDefault();let m=document.getElementById('regMsg');m.textContent='Grazie! Sei nella lista: ti avviseremo all\u2019apertura con il tuo sconto di benvenuto.';m.style.display='block';document.getElementById('regEmail').value='';return false;}
-function showCat(id,btn){document.getElementById('q').value='';let mq=document.getElementById('menuQ');if(mq)mq.value='';hideHome();document.querySelectorAll('.catsec').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===id));document.querySelectorAll('.card').forEach(c=>c.style.display='');document.getElementById('nores').style.display='none';window.scrollTo({top:0});}
+function showCat(id,btn){document.getElementById('q').value='';let mq=document.getElementById('menuQ');if(mq)mq.value='';hideHome();document.querySelectorAll('.catsec').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===id));document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.duplicate?'none':'');document.getElementById('nores').style.display='none';window.scrollTo({top:0});}
 function filterCards(q){q=q.trim().toLowerCase();if(!q){showHome();return;}hideHome();let any=false;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
- document.querySelectorAll('.catsec').forEach(s=>{let vis=0;s.querySelectorAll('.card').forEach(c=>{let ok=!q||c.dataset.search.includes(q);c.style.display=ok?'':'none';if(ok)vis++;});s.classList.toggle('show',vis>0);if(vis)any=true;});
+ document.querySelectorAll('.catsec').forEach(s=>{let vis=0;s.querySelectorAll('.card').forEach(c=>{let ok=(!q||c.dataset.search.includes(q))&&!c.dataset.duplicate;c.style.display=ok?'':'none';if(ok)vis++;});s.classList.toggle('show',vis>0);if(vis)any=true;});
  document.getElementById('nores').style.display=any?'none':'block';}
 function pickVar(img){let card=img.closest('.card');let main=card.querySelector('img.main');if(main){main.src=img.src;}let lab=card.querySelector('.vsel');if(!lab){lab=document.createElement('p');lab.className='note vsel';img.closest('.vrow').after(lab);}lab.textContent=img.title;}
 document.addEventListener('DOMContentLoaded',()=>{showHome();});
@@ -321,6 +321,41 @@ function openDetail(card){
 function closeDetail(){document.getElementById('detail').classList.remove('open');document.body.style.overflow='';}
 function fmtPrice(n){return n.toFixed(2).replace('.',',')+' €';}
 
+
+// In elenco una sola scheda per modello: le misure si scelgono nella scheda articolo.
+// Le schede delle altre misure restano nel DOM (servono a groupOptions) ma nascoste.
+(function(){
+  let groups={};
+  document.querySelectorAll('.card').forEach(c=>{
+    let d=cardData(c); if(!d)return;
+    let key=d.cat+'|'+d.title;
+    if(!groups[key]){groups[key]={card:c,data:d,sizes:[],prices:[],stock:0,testStock:false};}
+    let g=groups[key];
+    (d.sizes||[]).forEach(sz=>{if(!g.sizes.includes(sz))g.sizes.push(sz);});
+    let pr=parsePrice(d.price); if(!isNaN(pr))g.prices.push(pr);
+    g.stock+=(d.stock||0); if(d.testStock)g.testStock=true;
+    if(g.card!==c){
+      c.dataset.duplicate='1'; c.style.display='none';
+      // la ricerca sulla scheda principale trova anche misure/codici delle altre
+      g.card.dataset.search=(g.card.dataset.search+' '+c.dataset.search).trim();
+    }
+  });
+  Object.values(groups).forEach(g=>{
+    if(g.sizes.length<2)return;
+    let codeEl=g.card.querySelector('.code');
+    if(codeEl)codeEl.textContent='Misure: '+g.sizes.join(' · ');
+    if(g.prices.length){
+      let min=Math.min(...g.prices), max=Math.max(...g.prices);
+      let priceEl=g.card.querySelector('.price');
+      if(priceEl&&max>min)priceEl.textContent='da '+fmtPrice(min);
+    }
+    if(g.stock>0){
+      let badge=g.card.querySelector('.badge');
+      if(badge&&/non disponibile/i.test(badge.textContent))badge.textContent=(g.testStock?'Disponibile di prova':'Disponibile');
+    }
+  });
+})();
+
 function productDescription(o){
   const cat=(o.catTitle||'').toLowerCase(), title=(o.title||'').toUpperCase(), code=o.code||'';
   let quality='', desc='', care='Seguire sempre le indicazioni riportate sull’etichetta del prodotto. Lavare separatamente o con colori simili ed evitare la candeggina sui colori.';
@@ -329,7 +364,7 @@ function productDescription(o){
     quality='Madapolam 100% cotone';
     if(is('QUILT')){desc='Quilt double face in madapolam di puro cotone, con trapuntatura a quadri e imbottitura siliconata da 100 g/m²: pratico come copriletto leggero o strato aggiuntivo nelle mezze stagioni.';}
     else if(is('PARURE COPRIPIUMINO')) desc='Parure copripiumino in madapolam di puro cotone, tessuto fresco e traspirante adatto all’uso quotidiano, con federe coordinate.';
-    else if(is('COMPLETO LETTO')) desc='Completo letto coordinato in madapolam di puro cotone, fresco e traspirante, pensato per un letto ordinato e confortevole ogni giorno.';
+    else if(is('COMPLETO LETTO')) desc='Completo letto in madapolam di puro cotone, fresco e traspirante, composto da lenzuolo sopra, lenzuolo sotto con angoli e coppia di federe.';
     else if(is('COPPIA FEDERE')) desc='Coppia di federe in madapolam di puro cotone, morbide e traspiranti, ideali per completare o rinnovare il coordinato letto.';
     else if(is('LENZUOLO SOPRA')) desc='Lenzuolo sopra in madapolam di puro cotone, fresco e traspirante, da abbinare al sotto con angoli e alle federe della stessa linea.';
     else desc='Lenzuolo sotto con angoli in madapolam di puro cotone, pratico da infilare e pensato per restare ben teso sul materasso.';
