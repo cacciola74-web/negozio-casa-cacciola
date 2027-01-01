@@ -81,6 +81,7 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 .detail-title{font-size:26px;margin:6px 0;text-transform:uppercase}
 .detail-code{color:#666;font-size:13px}
 .detail-price{font-size:30px;font-weight:700;margin:14px 0}
+.detail-desc{margin-top:18px;border-top:1px solid #eee;padding-top:14px;color:#444;line-height:1.55;font-size:15px}.detail-desc h3{margin:0 0 8px;text-transform:uppercase;letter-spacing:1px;font-size:13px;color:#111}.detail-desc p{margin:0 0 10px}.detail-specs{margin:0;padding-left:18px}.detail-specs li{margin:4px 0}
 .detail-label{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px;margin:20px 0 8px}
 .size-row{display:flex;flex-wrap:wrap;gap:8px}
 .size-btn{border:1px solid #111;background:#fff;padding:11px 16px;cursor:pointer;font-size:15px}
@@ -207,6 +208,7 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
     <p class="detail-code" id="detailCode"></p>
     <p class="detail-price" id="detailPrice"></p>
     <span class="detail-avail" id="detailAvail"></span>
+    <section class="detail-desc" aria-label="Descrizione prodotto"><h3>Descrizione</h3><p id="detailDesc"></p><ul class="detail-specs" id="detailSpecs"></ul></section>
     <p class="detail-label">Misura</p>
     <div class="size-row" id="detailSizes"></div>
     <p class="detail-label">Colore: <span id="detailColorName"></span></p>
@@ -318,6 +320,104 @@ function openDetail(card){
 }
 function closeDetail(){document.getElementById('detail').classList.remove('open');document.body.style.overflow='';}
 function fmtPrice(n){return n.toFixed(2).replace('.',',')+' €';}
+
+function productDescription(o){
+  const cat=(o.catTitle||'').toLowerCase(), title=(o.title||'').toUpperCase(), code=o.code||'';
+  let quality='', desc='', care='Seguire sempre le indicazioni riportate sull’etichetta del prodotto. Lavare separatamente o con colori simili ed evitare la candeggina sui colori.';
+  const is=(...words)=>words.some(w=>title.includes(w));
+  if(cat==='paint'){
+    quality='Madapolam 100% cotone';
+    if(is('QUILT')){desc='Quilt double face in madapolam di puro cotone, con trapuntatura a quadri e imbottitura siliconata da 100 g/m²: pratico come copriletto leggero o strato aggiuntivo nelle mezze stagioni.';}
+    else if(is('PARURE COPRIPIUMINO')) desc='Parure copripiumino in madapolam di puro cotone, tessuto fresco e traspirante adatto all’uso quotidiano, con federe coordinate.';
+    else if(is('COMPLETO LETTO')) desc='Completo letto coordinato in madapolam di puro cotone, fresco e traspirante, pensato per un letto ordinato e confortevole ogni giorno.';
+    else if(is('COPPIA FEDERE')) desc='Coppia di federe in madapolam di puro cotone, morbide e traspiranti, ideali per completare o rinnovare il coordinato letto.';
+    else if(is('LENZUOLO SOPRA')) desc='Lenzuolo sopra in madapolam di puro cotone, fresco e traspirante, da abbinare al sotto con angoli e alle federe della stessa linea.';
+    else desc='Lenzuolo sotto con angoli in madapolam di puro cotone, pratico da infilare e pensato per restare ben teso sul materasso.';
+  } else if(cat==='liberty'){
+    quality='Madapolam 100% cotone';
+    desc=is('COPRIPIUMINO')?'Parure copripiumino double face in madapolam di puro cotone: due abbinamenti colore in un unico sacco, con federe coordinate.':'Parure letto in madapolam di puro cotone, fresca e traspirante, con federe coordinate per un letto elegante e quotidiano.';
+  } else if(cat==='incanto'){
+    quality='Raso 200 fili, 100% cotone';
+    desc='Linea in raso di puro cotone 200 fili, dalla mano liscia e luminosa, per un letto elegante e morbido al tatto.';
+    care='Lavare delicatamente al rovescio con colori simili, seguendo l’etichetta. Evitare candeggina e centrifuga troppo forte per mantenere la lucentezza del raso.';
+  } else if(['sofia','clarissa','glenda'].includes(cat)){
+    const finish=cat==='sofia'?'ricamo a smerlo':cat==='clarissa'?'doppio bourdon':'applicazione a plissè';
+    quality='Percalle 200 fili, 100% cotone, tinta unita con '+finish;
+    desc='Articolo in percalle di puro cotone 200 fili, fresco, compatto e traspirante, impreziosito da '+finish+' per un letto raffinato.';
+  } else if(['eloise','claire'].includes(cat)){
+    quality='Madapolam 100% cotone, stampa digitale';
+    desc='Articolo in madapolam di puro cotone con stampa digitale, fresco e traspirante, per dare colore e carattere alla camera da letto.';
+  } else if(cat==='becool'){
+    quality='90% nylon, 10% elastan, 170 g/m², tessuto rinfrescante';
+    desc='Linea rinfrescante pensata per favorire una sensazione di freschezza e comfort durante il riposo, con tessuto elastico e leggero.';
+    care='Lavare delicatamente seguendo l’etichetta, senza candeggina e senza asciugatrice ad alta temperatura, per proteggere elasticità e finitura rinfrescante.';
+  } else if(cat==='aura'){
+    quality='Eucalyptus fiber, 100% lyocell';
+    desc='Articolo in fibra di eucalipto (lyocell), morbido, fluido e traspirante, per un letto dal comfort naturale e delicato sulla pelle.';
+    care='Lavare delicatamente con colori simili seguendo l’etichetta; evitare candeggina e temperature elevate.';
+  } else if(cat==='warmely'){
+    quality='Madapolam 100% cotone garzato, caldo cotone';
+    desc='Linea in caldo cotone garzato, morbida e avvolgente, pensata per le stagioni più fresche e per un riposo caldo e confortevole.';
+  } else if(cat==='pepe'){
+    quality='100% poliestere, con piping perimetrale';
+    desc='Cuscino d’arredo con piping perimetrale, pratico per letto, divano o poltrona e facile da abbinare ai colori della casa.';
+    care='Pulire seguendo l’etichetta; arieggiare regolarmente e non candeggiare.';
+  } else if(cat==='glamour'){
+    if(is('ACCAPPATOIO')){quality='Spugna 100% cotone, 420 g/m², con cappuccio e manica raglan';desc='Accappatoio in spugna di puro cotone, assorbente e morbido, con cappuccio e manica raglan per il massimo comfort dopo doccia o bagno.';}
+    else if(is('TAPPETO')){quality='Spugna 100% cotone, 900 g/m²';desc='Tappeto bagno in spugna di puro cotone ad alta grammatura, morbido sotto i piedi e molto assorbente.';}
+    else{quality='Spugna 100% cotone, 600 g/m²';desc='Asciugamani in spugna di puro cotone ad alta grammatura, assorbenti e morbidi, per un bagno curato ogni giorno.';}
+    care='Lavare con colori simili seguendo l’etichetta. Per mantenere l’assorbenza della spugna, usare poco ammorbidente ed evitare la candeggina sui colori.';
+  } else if(cat==='wimbledon'){
+    quality='Microspugna leggera 80% cotone, 20% poliestere, 260 g/m²';
+    desc=is('TELO')?'Telo bagno in microspugna leggera, pratico da portare e veloce da asciugare, morbido e assorbente.':'Accappatoio con cappuccio in microspugna leggera, comodo e pratico, asciuga in fretta ed è ideale anche per palestra, piscina e viaggio.';
+    care='Lavare con colori simili seguendo l’etichetta; usare poco ammorbidente per mantenere l’assorbenza.';
+  } else if(cat==='groovy'){
+    quality='Velour 100% cotone, 400 g/m², con cappuccio';
+    desc='Accappatoio velour in puro cotone con cappuccio, morbido all’esterno e assorbente all’interno, per un comfort avvolgente.';
+    care='Lavare con colori simili seguendo l’etichetta; usare poco ammorbidente per mantenere morbidezza e assorbenza.';
+  } else if(cat==='baby animals'){
+    if(is('ACCAPPATOIO')){quality='Velour 100% cotone, 450 g/m², con cappuccio';desc='Accappatoio junior in velour di puro cotone con cappuccio e simpatici personaggi Baby Animals, morbido e assorbente per i più piccoli.';}
+    else{quality='Spugna 100% cotone, 450 g/m²';desc='Asciugamani in spugna di puro cotone con personaggi Baby Animals, morbidi e assorbenti per il bagnetto dei bambini.';}
+    care='Lavare con colori simili seguendo l’etichetta; usare poco ammorbidente per mantenere l’assorbenza.';
+  } else if(cat==='topper'){
+    if(is('FOUR SEASON')){quality='Lato Cooler 385 g/m² e lato percalle 100% cotone 233 fili; imbottitura in fibra di poliestere Fiberball 700 g/m²';desc='Topper Four Season per migliorare comfort e sostegno del materasso in ogni stagione, con trapuntatura a cassettoni, bordo da 5 cm ed elastici agli angoli.';}
+    else{quality='Percalle 100% cotone 233 fili; imbottitura in fibra di poliestere 700 g/m²';desc='Topper in percalle di puro cotone per aggiungere morbidezza e sostegno al materasso, con trapuntatura a cassettoni, bordo da 5 cm ed elastici agli angoli.';}
+    care='Arieggiare regolarmente e seguire l’etichetta per il lavaggio. Usare una protezione adeguata per mantenere il topper pulito più a lungo.';
+  } else if(cat==='interno piumino'){
+    quality='Percalle 100% cotone, imbottitura anallergica Long Fiber';
+    if(is('SWITCH')) desc='Interno piumino 4 stagioni modulabile in percalle di puro cotone: moduli combinabili con clip per personalizzare il calore, anche in modo diverso sui due lati del letto.';
+    else if(is('4 STAGIONI')) desc='Interno piumino 4 stagioni in percalle di puro cotone, con strati combinabili da usare separati o uniti secondo la stagione.';
+    else if(is('100 GRAMMI')) desc='Interno piumino leggero da 100 g/m² in percalle di puro cotone, traspirante e adatto alle notti più miti o estive.';
+    else if(is('220 GRAMMI')) desc='Interno piumino da 220 g/m² in percalle di puro cotone, con calore equilibrato per mezze stagioni e clima medio-freddo.';
+    else desc='Interno piumino da 320 g/m² in percalle di puro cotone, caldo e avvolgente per le notti più fredde.';
+    care='Arieggiare spesso e seguire l’etichetta per il lavaggio; usare sempre il copripiumino per proteggere l’interno.';
+  } else if(cat==='guanciali'){
+    if(code==='LJ0002'){quality='Imbottitura 100% poliuretano memory viscogel; fodera 100% poliestere microforato';desc='Guanciale memory viscogel ergonomico e traspirante, pensato per sostenere testa e collo e favorire una sensazione di freschezza.';}
+    else if(code==='LJ0005'){quality='Imbottitura 100% viscoelastico memory; fodera 100% poliestere 3D space';desc='Guanciale memory ergonomico che si adatta alla forma di testa e collo, per un sostegno avvolgente durante il riposo.';}
+    else if(code==='LJ0003'){quality='Imbottitura 100% poliestere; fodera 100% cotone percalle con zip';desc='Guanciale soft morbido e accogliente, con fodera in percalle di puro cotone e zip.';}
+    else{quality='Imbottitura 100% poliestere siliconato; fodera in microfibra 100% poliestere';desc='Guanciale nuvola soffice e leggero, pensato per chi ama un sostegno morbido e avvolgente.';}
+    care='Arieggiare regolarmente. Lavare solo le parti indicate in etichetta; non bagnare l’imbottitura memory se non espressamente consentito.';
+  } else if(cat==='copriguanciali'){
+    if(code==='LM0073'){quality='Raso rigato 100% cotone, 250 g/m², con zip';desc='Coppia di copriguanciali in puro cotone raso rigato, traspiranti e pratici per proteggere il guanciale.';}
+    else if(code==='LM0072'){quality='Spugna jersey jacquard 65% cotone, 35% poliestere, 250 g/m², con zip';desc='Coppia di copriguanciali in spugna jersey elastica e traspirante, con zip, per proteggere il guanciale e mantenerlo più igienico.';}
+    else{quality='Tessuto 3D 100% poliestere, 250 g/m², con zip';desc='Copriguanciale 3D traspirante con zip, pratico per proteggere il guanciale e favorire la circolazione dell’aria.';}
+  } else if(cat==='coprimaterasso'){
+    if(is('SANITARIO')){quality='Spugna jersey jacquard 65% cotone, 35% poliestere, 200 g/m², con base in poliuretano';desc='Coprimaterasso sanitario con angoli, traspirante ed elastico, pensato per proteggere il materasso dall’umidità.';}
+    else if(is('SPUGNA JERSEY')){quality='Spugna jersey jacquard 65% cotone, 35% poliestere, 200 g/m², bordo elasticizzato';desc='Coprimaterasso in spugna jersey con angoli, elastico e traspirante, per proteggere il materasso e migliorare il comfort del letto.';}
+    else if(is('JACQUARD')){quality='Raso rigato 100% cotone';desc='Coprimaterasso in puro cotone raso rigato con angoli, traspirante e pratico per proteggere il materasso.';}
+    else{quality='Tessuto 3D 100% poliestere, 250 g/m², microforato, con retro in poliuretano';desc='Coprimaterasso 3D con angoli, traspirante e protettivo, pensato per aiutare a mantenere il materasso pulito e asciutto.';}
+    care='Lavare seguendo l’etichetta, senza candeggina; non stirare eventuali parti impermeabili o in poliuretano.';
+  } else if(cat==='salvamaterasso'){
+    if(is('TERMOREGOLATORE')){quality='Tessuto termoregolatore 60% poliestere, 40% polietilene; fasce laterali e angoli 100% poliestere';desc='Salvamaterasso termoregolatore con angoli, traspirante, pensato per aiutare a mantenere una temperatura di riposo più equilibrata e proteggere il materasso.';}
+    else{quality='80% cotone, 20% poliestere, 200 g/m², tessuto stretch';desc='Salvamaterasso stretch con angoli, morbido, elastico e traspirante, per proteggere il materasso e adattarsi bene alle sue misure.';}
+    care='Lavare seguendo l’etichetta, senza candeggina e senza stirare eventuali finiture tecniche.';
+  } else {
+    quality='Qualità selezionata per la casa';
+    desc='Articolo per la casa scelto per praticità, comfort e cura dei dettagli. Per la composizione completa fare riferimento all’etichetta del prodotto.';
+  }
+  const sizes=[...new Set(detailState.options.map(x=>x.size).filter(Boolean))];
+  return {desc,quality,care,size:o.size||o.sizeLabel||'',sizes};
+}
 function renderDetail(){
   let o=detailState.options[detailState.sel]; if(!o)return;
   document.getElementById('detailCat').textContent=o.catTitle;
@@ -327,6 +427,7 @@ function renderDetail(){
   let priceNum=parsePrice(o.price);
   let avail=o.stock>0&&!isNaN(priceNum);
   document.getElementById('detailAvail').textContent=avail?((o.testStock?'Disponibile di prova · ':'Disponibile · ')+o.stock+' pz'):'Non disponibile';
+  let pd=productDescription(o); document.getElementById('detailDesc').textContent=pd.desc; document.getElementById('detailSpecs').innerHTML=''; [['Qualità',pd.quality],['Misura selezionata',pd.size],['Misure/taglie disponibili',pd.sizes.join(' · ')],['Cura',pd.care]].forEach(([k,v])=>{if(!v)return;let li=document.createElement('li');let b=document.createElement('strong');b.textContent=k+': ';li.appendChild(b);li.appendChild(document.createTextNode(v));document.getElementById('detailSpecs').appendChild(li);});
   let buy=document.getElementById('detailBuy');
   let buyNow=document.getElementById('detailBuyNow');
   buy.textContent='Aggiungi al carrello';
