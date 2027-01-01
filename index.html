@@ -129,10 +129,35 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 .checkout-btn{width:100%;padding:16px;border:0;background:#999;color:#fff;text-transform:uppercase;letter-spacing:2px;margin-top:14px;cursor:not-allowed}
 .preview-note{font-size:12px;color:#777;line-height:1.6}
 @media(max-width:560px){.detail-actions{grid-template-columns:1fr}.cart-btn{padding:8px}.toprow{flex-wrap:wrap}.search{order:3;flex-basis:100%;max-width:none}}
+
+.menu-btn{flex:0 0 auto;width:44px;height:44px;border:1px solid #111;background:#fff;color:#111;font-size:24px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.menu-btn:hover,.menu-btn:focus-visible{background:#111;color:#fff;outline:none}
+#menuOverlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility .25s}
+#menuOverlay.open{visibility:visible;opacity:1}
+.side-menu{position:absolute;left:0;top:0;height:100%;width:min(360px,88vw);background:#fff;overflow-y:auto;padding:20px;box-shadow:8px 0 30px rgba(0,0,0,.2);transform:translateX(-102%);transition:transform .25s ease}
+#menuOverlay.open .side-menu{transform:translateX(0)}
+.side-menu-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:14px;margin-bottom:18px}
+.side-menu-head h2{font-family:Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:2px;margin:0;font-size:22px}
+.menu-close{background:#111;color:#fff;border:0;width:40px;height:40px;font-size:22px;cursor:pointer}
+.side-search label{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.side-search-row{display:flex}
+.side-search input{flex:1;min-width:0;padding:12px;border:1px solid #bbb;border-right:0;font-size:15px}
+.side-search button{background:#111;color:#fff;border:1px solid #111;padding:12px 16px;text-transform:uppercase;letter-spacing:1px;font-size:11px;cursor:pointer}
+.side-cats-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:26px 0 8px}
+.side-cats{display:flex;flex-direction:column}
+.side-cat{width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eee;padding:13px 4px;font-size:15px;cursor:pointer;text-transform:uppercase;letter-spacing:.5px}
+.side-cat:hover,.side-cat:focus-visible{background:#f7f2ea;outline:none;padding-left:10px}
+.side-cat.on{font-weight:700}
+@media(max-width:560px){.menu-btn{width:42px;height:42px}.logo{flex:1}}
 </style></head><body>
 <div class="bar">ANTEPRIMA — VENDITA NON ANCORA ATTIVA</div>
-<div class="top"><div class="toprow"><div class="logo" onclick="showHome()" style="cursor:pointer" title="Home">casa cacciola</div><div class="search"><input id="q" type="search" placeholder="Cerca articolo o colore…" oninput="filterCards(this.value)"></div><button class="cart-btn" id="cartOpen" aria-label="Apri carrello">Carrello <span class="cart-count" id="cartCount">0</span></button></div>
+<div class="top"><div class="toprow"><button class="menu-btn" id="menuOpen" type="button" aria-label="Apri menu" aria-controls="sideMenu" aria-expanded="false">☰</button><div class="logo" onclick="showHome()" style="cursor:pointer" title="Home">casa cacciola</div><div class="search"><input id="q" type="search" placeholder="Cerca articolo o colore…" oninput="filterCards(this.value)"></div><button class="cart-btn" id="cartOpen" aria-label="Apri carrello">Carrello <span class="cart-count" id="cartCount">0</span></button></div>
 <nav class="chips"><button class="chip on" data-cat="home" onclick="showHome()">Home</button><button class="chip" data-cat="paint" onclick="showCat('paint',this)">Paint</button><button class="chip" data-cat="liberty" onclick="showCat('liberty',this)">Liberty</button><button class="chip" data-cat="incanto" onclick="showCat('incanto',this)">Incanto</button><button class="chip" data-cat="sofia" onclick="showCat('sofia',this)">Sofia</button><button class="chip" data-cat="clarissa" onclick="showCat('clarissa',this)">Clarissa</button><button class="chip" data-cat="glenda" onclick="showCat('glenda',this)">Glenda</button><button class="chip" data-cat="eloise" onclick="showCat('eloise',this)">Eloise</button><button class="chip" data-cat="claire" onclick="showCat('claire',this)">Claire</button><button class="chip" data-cat="becool" onclick="showCat('becool',this)">BeCool</button><button class="chip" data-cat="aura" onclick="showCat('aura',this)">Aura</button><button class="chip" data-cat="warmely" onclick="showCat('warmely',this)">Warmely</button><button class="chip" data-cat="pepe" onclick="showCat('pepe',this)">Pepe</button><button class="chip" data-cat="glamour" onclick="showCat('glamour',this)">Glamour</button><button class="chip" data-cat="wimbledon" onclick="showCat('wimbledon',this)">Wimbledon</button><button class="chip" data-cat="groovy" onclick="showCat('groovy',this)">Groovy</button><button class="chip" data-cat="baby-animals" onclick="showCat('baby-animals',this)">Baby Animals</button><button class="chip" data-cat="topper" onclick="showCat('topper',this)">Topper</button><button class="chip" data-cat="interno-piumino" onclick="showCat('interno-piumino',this)">Interno piumino</button><button class="chip" data-cat="guanciali" onclick="showCat('guanciali',this)">Guanciali</button><button class="chip" data-cat="copriguanciali" onclick="showCat('copriguanciali',this)">Copriguanciali</button><button class="chip" data-cat="coprimaterasso" onclick="showCat('coprimaterasso',this)">Coprimaterasso</button><button class="chip" data-cat="salvamaterasso" onclick="showCat('salvamaterasso',this)">Salvamaterasso</button></nav></div>
+<div id="menuOverlay" aria-hidden="true"><aside class="side-menu" id="sideMenu" role="dialog" aria-modal="true" aria-labelledby="sideMenuTitle">
+<div class="side-menu-head"><h2 id="sideMenuTitle">Menu</h2><button class="menu-close" id="menuClose" type="button" aria-label="Chiudi menu">×</button></div>
+<form class="side-search" id="sideSearchForm"><label for="menuQ">Cerca prodotti</label><div class="side-search-row"><input id="menuQ" type="search" placeholder="Articolo o colore…" autocomplete="off"><button type="submit">Cerca</button></div></form>
+<p class="side-cats-title">Categorie</p><nav class="side-cats" id="sideCats" aria-label="Categorie prodotti"></nav>
+</aside></div>
 <section class="hero"><img class="bg" src="img/LF0725.jpg" alt="Letto elegante con biancheria chiara"><div class="hero-txt"><h1>La casa<br>che sogni</h1><p>Biancheria per la casa · Pigiameria · Catania</p><button class="cta" onclick="goCat('paint')">Scopri la collezione</button></div></section>
 <section class="tiles" aria-label="Categorie in evidenza">
 <button class="tile" onclick="goCat('paint')"><img src="img/LE0607.jpg" alt="Completo letto" loading="lazy"><span>Letto</span><small>Scopri</small></button>
@@ -219,9 +244,9 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 <script>
 function goCat(id){let b=document.querySelector('.chip[data-cat="'+id+'"]');showCat(id,b);let el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);}
 function hideHome(){document.querySelectorAll('.hero,.tiles,.home-sec,.register').forEach(e=>e.style.display='none');}
-function showHome(){document.getElementById('q').value='';document.querySelectorAll('.hero,.tiles,.home-sec').forEach(e=>e.style.display='');document.querySelector('.register').style.display='';document.querySelectorAll('.catsec').forEach(s=>s.classList.remove('show'));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat==='home'));document.getElementById('nores').style.display='none';window.scrollTo({top:0});}
+function showHome(){document.getElementById('q').value='';let mq=document.getElementById('menuQ');if(mq)mq.value='';document.querySelectorAll('.hero,.tiles,.home-sec').forEach(e=>e.style.display='');document.querySelector('.register').style.display='';document.querySelectorAll('.catsec').forEach(s=>s.classList.remove('show'));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat==='home'));document.getElementById('nores').style.display='none';window.scrollTo({top:0});}
 function registerEmail(ev){ev.preventDefault();let m=document.getElementById('regMsg');m.textContent='Grazie! Sei nella lista: ti avviseremo all\u2019apertura con il tuo sconto di benvenuto.';m.style.display='block';document.getElementById('regEmail').value='';return false;}
-function showCat(id,btn){document.getElementById('q').value='';hideHome();document.querySelectorAll('.catsec').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===id));document.querySelectorAll('.card').forEach(c=>c.style.display='');document.getElementById('nores').style.display='none';window.scrollTo({top:0});}
+function showCat(id,btn){document.getElementById('q').value='';let mq=document.getElementById('menuQ');if(mq)mq.value='';hideHome();document.querySelectorAll('.catsec').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===id));document.querySelectorAll('.card').forEach(c=>c.style.display='');document.getElementById('nores').style.display='none';window.scrollTo({top:0});}
 function filterCards(q){q=q.trim().toLowerCase();if(!q){showHome();return;}hideHome();let any=false;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
  document.querySelectorAll('.catsec').forEach(s=>{let vis=0;s.querySelectorAll('.card').forEach(c=>{let ok=!q||c.dataset.search.includes(q);c.style.display=ok?'':'none';if(ok)vis++;});s.classList.toggle('show',vis>0);if(vis)any=true;});
  document.getElementById('nores').style.display=any?'none':'block';}
@@ -381,4 +406,47 @@ document.getElementById('detailBuy').onclick=()=>addCurrentToCart(false);
 document.getElementById('detailBuyNow').onclick=()=>addCurrentToCart(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
 renderCart();
+const menuOverlay=document.getElementById('menuOverlay');
+const menuOpenBtn=document.getElementById('menuOpen');
+const menuCloseBtn=document.getElementById('menuClose');
+const menuSearch=document.getElementById('menuQ');
+const topSearch=document.getElementById('q');
+function syncSideCats(){
+  document.querySelectorAll('.side-cat').forEach(b=>{
+    const chip=document.querySelector('.chip[data-cat="'+b.dataset.cat+'"]');
+    b.classList.toggle('on',!!chip&&chip.classList.contains('on'));
+  });
+}
+function openMenu(){
+  menuSearch.value=topSearch.value;
+  syncSideCats();
+  menuOverlay.classList.add('open');
+  menuOverlay.setAttribute('aria-hidden','false');
+  menuOpenBtn.setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>menuSearch.focus(),30);
+}
+function closeMenu(returnFocus=true){
+  if(!menuOverlay.classList.contains('open'))return;
+  menuOverlay.classList.remove('open');
+  menuOverlay.setAttribute('aria-hidden','true');
+  menuOpenBtn.setAttribute('aria-expanded','false');
+  if(!document.getElementById('detail').classList.contains('open')&&!document.getElementById('cartOverlay').classList.contains('open'))document.body.style.overflow='';
+  if(returnFocus)menuOpenBtn.focus();
+}
+document.querySelectorAll('.chips .chip').forEach(chip=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='side-cat';b.dataset.cat=chip.dataset.cat;b.textContent=chip.textContent.trim();
+  b.onclick=()=>{closeMenu(false);chip.click();syncSideCats();menuOpenBtn.focus();};
+  document.getElementById('sideCats').appendChild(b);
+});
+menuOpenBtn.onclick=openMenu;
+menuCloseBtn.onclick=()=>closeMenu();
+menuOverlay.addEventListener('click',e=>{if(e.target===menuOverlay)closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+menuSearch.addEventListener('input',()=>{topSearch.value=menuSearch.value;filterCards(menuSearch.value);syncSideCats();});
+topSearch.addEventListener('input',()=>{menuSearch.value=topSearch.value;});
+document.getElementById('sideSearchForm').addEventListener('submit',e=>{
+  e.preventDefault();topSearch.value=menuSearch.value;filterCards(menuSearch.value);closeMenu(false);window.scrollTo({top:0});menuOpenBtn.focus();
+});
 </script></body></html>
