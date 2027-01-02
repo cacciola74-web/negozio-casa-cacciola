@@ -247,6 +247,37 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 .macro-empty strong{display:block;font-family:Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:2px;font-size:22px;color:#111;margin-bottom:8px}
 .side-macro{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#111;color:#fff;border:0;padding:12px 10px;margin-top:14px;font-size:14px;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
 .side-macro.on{background:#444}.side-macro:focus-visible{outline:2px solid #111;outline-offset:2px}.side-arrow{font-size:22px;line-height:1;transition:transform .25s ease}.side-macro[aria-expanded="true"] .side-arrow{transform:rotate(90deg)}.side-lines{display:none}.side-lines.open{display:block;animation:sideLinesIn .25s ease}@keyframes sideLinesIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}.side-line{padding-left:22px!important;font-size:14px}.side-line.on{font-weight:700;background:#f7f2ea}
+
+/* 2 gennaio 2027: elenco 2 per riga da telefono + pulsante Scegli */
+.scegli-btn{background:#f0e2d0;color:#111;border:0;width:100%;padding:13px 8px;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;cursor:pointer;margin-top:8px;border-radius:6px}
+.scegli-btn:hover,.scegli-btn:focus-visible{background:#e4d2ba;outline:2px solid #111;outline-offset:2px}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px}
+ .card{border:0;padding:0}
+ .card img.main,.card .ph{height:auto;aspect-ratio:4/5}
+ .card h3{font-size:14px;letter-spacing:.5px;text-transform:uppercase;min-height:36px;margin:12px 0 2px}
+ .card .price{font-size:16px}
+ .card .vthumb{width:20px;height:20px}
+ .card .note.tap-hint{display:none}
+ .card .buy{padding:11px 4px;font-size:11px}
+}
+/* Banner cookie */
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:150;background:#fff;border-top:1px solid #ddd;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
+.cookie-banner[hidden]{display:none}
+.cookie-inner{max-width:640px;margin:auto}
+.cookie-banner p{font-size:15px;line-height:1.55;color:#222;margin:0 0 14px}
+.cookie-btn{display:block;width:100%;background:#111;color:#fff;border:0;border-radius:8px;padding:16px 10px;margin:10px 0 0;text-transform:uppercase;letter-spacing:2px;font-size:15px;cursor:pointer}
+.cookie-btn:hover,.cookie-btn:focus-visible{background:#333;outline:2px solid #111;outline-offset:2px}
+.cookie-links{text-align:center;margin-top:14px;font-size:14px}
+.cookie-links a{color:#111;margin:0 10px}
+.cookie-prefs{margin-top:16px;border-top:1px solid #eee;padding-top:8px}
+.cookie-prefs[hidden]{display:none}
+.cookie-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.cookie-row b{display:block;font-size:15px}
+.cookie-row span{font-size:13px;color:#666;line-height:1.4}
+.cookie-row input{width:26px;height:26px;flex:0 0 auto;accent-color:#111}
+.cookie-reopen{position:fixed;left:12px;bottom:12px;z-index:140;background:#fff;color:#111;border:1px solid #ccc;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);padding:12px 18px;text-transform:uppercase;letter-spacing:2px;font-size:13px;cursor:pointer}
+.cookie-reopen[hidden]{display:none}
 </style></head><body>
 <div class="bar">MODALITÀ PROVA — VENDITA NON ANCORA ATTIVA</div>
 <!-- MAGAZZINO: unico articolo disponibile LH0008 (coprimaterasso spugna Jersey matrimoniale 175x200+27) con stock interno 2; tutti gli altri stock 0. Il numero di pezzi non va mostrato al cliente: solo "Disponibile" / "Non disponibile". -->
@@ -369,7 +400,13 @@ footer{background:#f2f2f2;text-align:center;padding:18px;font-size:12px;color:#6
 <p><strong>Anteprima:</strong> questo sito è in fase di preparazione e non è ancora aperto alla vendita. Prima della pubblicazione definitiva saranno inseriti i dati completi del titolare (ragione sociale, sede, P.IVA, email e PEC).</p>
 <p>Il titolare del trattamento tratterà i dati personali forniti dai clienti (nome, cognome, indirizzo, email, telefono e dati dell’ordine) solo per gestire ordini, spedizioni, pagamenti, assistenza, resi e adempimenti fiscali e legali, ai sensi del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003.</p>
 <p>I dati non saranno venduti a terzi. Potranno essere comunicati a corrieri, fornitori di pagamento e consulenti solo nella misura necessaria a eseguire il contratto o adempiere obblighi di legge. I dati saranno conservati per il tempo necessario e comunque secondo i termini di legge.</p>
-<p>L’utente può chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione al trattamento scrivendo ai contatti indicati sul sito, e può proporre reclamo al Garante per la protezione dei dati personali. Eventuali cookie tecnici sono usati per il funzionamento del sito; cookie di profilazione o marketing saranno usati solo previo consenso, tramite apposito banner.</p></div></details><details class="legal" id="resi"><summary>Resi e diritto di recesso</summary><div>
+<p>L’utente può chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione al trattamento scrivendo ai contatti indicati sul sito, e può proporre reclamo al Garante per la protezione dei dati personali. Eventuali cookie tecnici sono usati per il funzionamento del sito; cookie di profilazione o marketing saranno usati solo previo consenso, tramite apposito banner.</p></div></details><details class="legal" id="cookie"><summary>Cookie Policy</summary><div>
+<p>Questo sito usa cookie e tecnologie simili (ad esempio la memoria locale del browser) per funzionare e per ricordare le scelte del visitatore.</p>
+<p><strong>Cookie tecnici (sempre attivi).</strong> Servono per il funzionamento del sito: ad esempio ricordare il carrello, le richieste «Avvisami quando torna disponibile» e la scelta espressa su questo banner. Non richiedono consenso.</p>
+<p><strong>Cookie statistici e di marketing (solo con consenso).</strong> Al momento non sono attivi strumenti di statistica, profilazione o marketing. Se in futuro saranno attivati, partiranno solo dopo il consenso espresso tramite il banner, e questa pagina sarà aggiornata con l'elenco dei servizi usati.</p>
+<p><strong>Come cambiare idea.</strong> La scelta può essere modificata o revocata in qualsiasi momento con il pulsante «Cookie» in basso a sinistra, oppure cancellando cookie e dati del sito dalle impostazioni del browser. La scelta viene ricordata per circa 6 mesi, poi il banner viene mostrato di nuovo.</p>
+<p>Per il trattamento dei dati personali vedi la Privacy Policy.</p>
+</div></details><details class="legal" id="resi"><summary>Resi e diritto di recesso</summary><div>
 <p>Il consumatore può recedere dal contratto entro <strong>14 giorni</strong> dalla consegna, senza dover fornire motivazioni, ai sensi degli artt. 52 e seguenti del Codice del Consumo (D.Lgs. 206/2005), comunicandolo per iscritto ai contatti del sito.</p>
 <p>Il prodotto deve essere restituito integro, non usato, non lavato e, ove possibile, nella confezione originale. Per motivi igienici, il recesso può essere escluso per beni sigillati aperti dopo la consegna che non si prestano a essere restituiti per motivi igienici o connessi alla protezione della salute (art. 59 Codice del Consumo).</p>
 <p>Le spese di restituzione sono a carico del cliente, salvo diverso accordo o prodotto difettoso/non conforme. Il rimborso, comprensivo delle spese di spedizione standard iniziali ove dovute per legge, avverrà entro 14 giorni dal ricevimento della comunicazione di recesso o dalla restituzione del bene, con lo stesso mezzo di pagamento usato per l’acquisto.</p>
@@ -1200,6 +1237,67 @@ fix(document);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type
     document.getElementById('customerReviews').scrollIntoView({behavior:'smooth',block:'start'});
   });
   render();
+})();
+</script>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" hidden>
+ <div class="cookie-inner">
+  <p id="cookieTitle">Per fornire le migliori esperienze, utilizziamo tecnologie come i cookie per memorizzare e/o accedere alle informazioni del dispositivo. Il consenso a queste tecnologie ci permetterà di elaborare dati come il comportamento di navigazione o ID unici su questo sito. Non acconsentire o ritirare il consenso può influire negativamente su alcune caratteristiche e funzioni.</p>
+  <button class="cookie-btn" id="cookieAccept" type="button">Accetta tutti</button>
+  <button class="cookie-btn" id="cookieReject" type="button">Rifiuta</button>
+  <button class="cookie-btn" id="cookieManage" type="button" aria-expanded="false">Gestisci le preferenze</button>
+  <div class="cookie-prefs" id="cookiePrefs" hidden>
+   <div class="cookie-row"><div><b>Tecnici</b><span>Necessari per il funzionamento del sito, sempre attivi.</span></div><input type="checkbox" checked disabled aria-label="Cookie tecnici sempre attivi"></div>
+   <div class="cookie-row"><div><b>Statistici</b><span>Ci aiutano a capire come viene usato il sito, in forma aggregata.</span></div><input type="checkbox" id="cookieStats" aria-label="Cookie statistici"></div>
+   <div class="cookie-row"><div><b>Marketing</b><span>Per mostrare offerte e contenuti più adatti a te.</span></div><input type="checkbox" id="cookieMarketing" aria-label="Cookie di marketing"></div>
+   <button class="cookie-btn" id="cookieSave" type="button">Salva le preferenze</button>
+  </div>
+  <div class="cookie-links"><a href="#cookie" data-legal="cookie">Cookie Policy</a><a href="#privacy" data-legal="privacy">Privacy Policy</a></div>
+ </div>
+</div>
+<button class="cookie-reopen" id="cookieReopen" type="button" hidden>Cookie</button>
+<script>
+(function(){
+  // Pulsante "+ Scegli" su ogni scheda prodotto, come da foto di Daniele
+  document.querySelectorAll('.card').forEach(function(card){
+    if(card.querySelector('.scegli-btn'))return;
+    var b=document.createElement('button');
+    b.type='button';b.className='scegli-btn';b.textContent='+ Scegli';
+    var badge=card.querySelector('.badge');
+    if(badge)card.insertBefore(b,badge);else card.appendChild(b);
+  });
+  // Banner cookie: scelta ricordata 6 mesi, revocabile dal pulsante Cookie
+  var KEY='biancheriaCasaAdHocCookieConsent',MAX=180*24*60*60*1000;
+  var banner=document.getElementById('cookieBanner'),reopen=document.getElementById('cookieReopen');
+  var prefs=document.getElementById('cookiePrefs'),manage=document.getElementById('cookieManage');
+  function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&Date.now()-v.ts<MAX)return v;}catch(e){}return null;}
+  function save(stats,marketing){
+    try{localStorage.setItem(KEY,JSON.stringify({stats:!!stats,marketing:!!marketing,ts:Date.now()}));}catch(e){}
+    banner.hidden=true;reopen.hidden=false;
+  }
+  function show(){var v=read();document.getElementById('cookieStats').checked=!!(v&&v.stats);document.getElementById('cookieMarketing').checked=!!(v&&v.marketing);banner.hidden=false;reopen.hidden=true;}
+  document.getElementById('cookieAccept').addEventListener('click',function(){save(true,true);});
+  document.getElementById('cookieReject').addEventListener('click',function(){save(false,false);});
+  manage.addEventListener('click',function(){var open=prefs.hidden;prefs.hidden=!open;manage.setAttribute('aria-expanded',String(open));});
+  document.getElementById('cookieSave').addEventListener('click',function(){save(document.getElementById('cookieStats').checked,document.getElementById('cookieMarketing').checked);});
+  // I link legali del banner aprono la stessa finestra degli altri link del sito
+  banner.querySelectorAll('[data-legal]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var target=document.getElementById(a.getAttribute('data-legal'));
+      var popup=document.getElementById('legalPopup');
+      if(!target||!popup)return;
+      e.preventDefault();e.stopPropagation();
+      var summary=target.querySelector('summary'),body=target.querySelector('div');
+      document.getElementById('legalPopupTitle').textContent=summary?summary.textContent.trim():a.textContent.trim();
+      document.getElementById('legalPopupContent').innerHTML=body?body.innerHTML:'';
+      popup.hidden=false;popup.classList.add('open');
+      document.body.style.overflow='hidden';
+      var box=document.getElementById('legalPopupBox');if(box)box.scrollTop=0;
+      document.getElementById('legalPopupX').focus();
+    });
+  });
+  reopen.addEventListener('click',show);
+  if(read()){reopen.hidden=false;}else{show();}
 })();
 </script>
 </body></html>
